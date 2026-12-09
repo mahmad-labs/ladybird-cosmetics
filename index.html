@@ -541,5 +541,16 @@ document.querySelectorAll("[data-add]").forEach((button) => button.addEventListe
   if (items.length) { items[0].classList.add("on"); setInterval(() => { items[i].classList.remove("on"); i = (i + 1) % items.length; items[i].classList.add("on"); }, 3500); }
 })();
 </script>
+<script>
+(() => {
+  if (location.protocol !== "https:" || !navigator.sendBeacon || !self.crypto?.randomUUID) return;
+  const url = "https://rankognition.com/t/demo/", site = "ladybird-cosmetics", pv = crypto.randomUUID();
+  let vid; try { vid = localStorage.getItem("lb_v") || crypto.randomUUID(); localStorage.setItem("lb_v", vid); } catch { vid = crypto.randomUUID(); }
+  const send = (kind, data) => navigator.sendBeacon(url + kind, JSON.stringify({ site, pv, ...data }));
+  send("hit", { vid, path: location.pathname + location.search, referrer: document.referrer, tz: Intl.DateTimeFormat().resolvedOptions().timeZone, lang: navigator.language });
+  setInterval(() => { if (document.visibilityState === "visible") send("ping", {}); }, 15000);
+  addEventListener("pagehide", () => send("ping", {}));
+})();
+</script>
 </body>
 </html>
